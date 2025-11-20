@@ -256,16 +256,18 @@ export default function WalletConnect() {
             Disconnect
           </Button>
         </div>
-      ) : (
-        <Button
-          onClick={() => setShowModal(true)}
-          className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600"
-          disabled={isConnecting}
-        >
-          <Wallet className="w-4 h-4 mr-2" />
-          Connect Wallet
-        </Button>
-      )}
+        ) : (
+          <Button
+            onClick={() => setShowModal(true)}
+            size="sm"
+            className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 h-9 px-3 gap-1 text-xs font-semibold sm:h-10 sm:px-4 sm:gap-2 sm:text-sm"
+            disabled={isConnecting}
+          >
+            <Wallet className="w-4 h-4" />
+            <span className="sm:hidden">Connect</span>
+            <span className="hidden sm:inline">Connect Wallet</span>
+          </Button>
+        )}
 
       {/* Modal */}
       {showModal &&
